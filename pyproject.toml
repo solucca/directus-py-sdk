@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "directus-sdk-py"
+version = "1.1.0"
+description = "Python SDK for interacting with Directus API (colletion, items, users, files)"
+readme = "README.md"
+authors = [{ name = "Alban Lamberet", email = "contact@refbax.com" }]
+license = { text = "MIT" }
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+]
+dependencies = [
+    "requests",
+    "urllib3",
+    "sqlparse",
+]
+
+[project.scripts]
+directus-sdk-py = "directus_sdk_py.__main__:main"
+
+[tool.setuptools]
+packages = ["directus_sdk_py"]
+include-package-data = true

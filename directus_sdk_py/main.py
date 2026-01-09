@@ -196,7 +196,7 @@ class DirectusClient:
 
         return response.json()
 
-    def search(self, path, query: Dict = None, **kwargs):
+    def search(self, path, query: Optional[Dict] = None, **kwargs) -> List[dict] | dict:
         """
         Perform a SEARCH request to the specified path.
 
@@ -206,7 +206,8 @@ class DirectusClient:
             **kwargs: Additional keyword arguments to pass to the request.
 
         Returns:
-            dict: The response data.
+            List[dict]: The response data
+            dict: On exception information about error.
         """
         headers = {"Authorization": f"Bearer {self.get_token()}"}
         response = requests.request("SEARCH", self.clean_url(self.url, path), headers=headers, json=query, verify=self.verify,
@@ -509,7 +510,7 @@ class DirectusClient:
         """
         return self.get(f"/collections/{collection_name}", **kwargs)
 
-    def get_items(self, collection_name, query: Dict = None, **kwargs):
+    def get_items(self, collection_name, query: Optional[Dict] = None, **kwargs) -> List[dict] | dict:
         """
         Get items from a collection based on the provided query.
 
@@ -523,14 +524,13 @@ class DirectusClient:
         """
         return self.search(f"/items/{collection_name}", query=query, **kwargs)
 
-    def get_item(self, collection_name, item_id, query: Dict = None, **kwargs):
+    def get_item(self, collection_name, item_id, **kwargs):
         """
         Get a single item from a collection based on the provided query.
 
         Args:
             collection_name (str): The collection name.
             item_id (str): The item ID.
-            query (dict): The search query parameters (optional).
             **kwargs: Additional keyword arguments to pass to the request.
 
         Returns:
